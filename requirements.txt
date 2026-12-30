@@ -1,0 +1,5 @@
+requests
+customtkinter
+minecraft-launcher-lib
+pypresence
+pyinstaller

@@ -1,0 +1,29 @@
+{
+  "news": [
+    {"date": "30 дек 2026", "icon": "🚀", "title": "JLauncher v5.1.0", "desc": "Канал обновлений теперь на GitHub — лаунчер обновляется сам.", "hot": true},
+    {"date": "18 дек 2026", "icon": "💀", "title": "JazzerAnarxi → 26.3", "desc": "Новая схема версий Mojang. Требуется Java 25.", "hot": true},
+    {"date": "17 дек 2026", "icon": "🛰️", "title": "Каскад зеркал", "desc": "Репутация источников и SHA1 каждого файла.", "hot": false}
+  ],
+  "socials": [
+    {"name": "VK", "url": "https://vk.com", "icon": "🔵"},
+    {"name": "Discord", "url": "https://discord.gg", "icon": "💬"}
+  ],
+  "projects": [
+    {"id": "jazzer", "name": "JAZZER", "full_desc": "Мрачное фэнтези. Магия, руины и то, что живёт под ними.",
+     "color": "#2e1065", "color2": "#7c4dff", "accent": "#8b5cf6", "accent_hi": "#a78bfa",
+     "icon": "🧙", "tags": ["RPG", "Магия", "Forge"], "bg_pattern": "fantasy",
+     "mc_version": "1.20.1", "mod_loader": "forge", "forge_version": "47.4.10"},
+    {"id": "ginmin", "name": "GINMIN", "full_desc": "Индустриальный постапокалипсис. Конвейеры, ржавчина, реакторы.",
+     "color": "#431407", "color2": "#ff6d3a", "accent": "#f97316", "accent_hi": "#fb923c",
+     "icon": "🔧", "tags": ["Техно", "Create", "Forge"], "bg_pattern": "industrial",
+     "mc_version": "1.20.1", "mod_loader": "forge", "forge_version": "47.4.10"},
+    {"id": "minmo", "name": "MINMO", "full_desc": "Прогресс от камня до космоса. Хардкор без поблажек.",
+     "color": "#052e2b", "color2": "#10b981", "accent": "#10b981", "accent_hi": "#34d399",
+     "icon": "🌿", "tags": ["Хардкор", "Выживание", "Forge"], "bg_pattern": "nature",
+     "mc_version": "1.20.1", "mod_loader": "forge", "forge_version": "47.4.10"},
+    {"id": "jazzeranarxi", "name": "JazzerAnarxi", "full_desc": "Чистая анархия. Никаких правил, только ты и мир.",
+     "color": "#1a0505", "color2": "#7f1d1d", "accent": "#ef4444", "accent_hi": "#f87171",
+     "icon": "💀", "tags": ["Анархия", "Vanilla", "PvP"], "bg_pattern": "anarchy",
+     "mc_version": "26.3", "mod_loader": "vanilla"}
+  ]
+}

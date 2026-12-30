@@ -1,0 +1,7 @@
+__pycache__/
+build/
+*.spec
+*.bak
+.jlauncher/
+.minecraft/
+jlauncher_paths.json
