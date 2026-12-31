@@ -25,6 +25,7 @@ import hashlib
 import hmac
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -72,21 +73,32 @@ def build_payload():
     payload = json.loads(PAYLOAD.read_text(encoding="utf-8"))
 
     if EXE.exists():
+        # Версионированное имя: новый URL не попадает под старый кэш GitHub,
+        # поэтому канал и exe всегда согласованы по SHA256.
+        ver_exe = EXE.with_name(f"JLauncher-{version}.exe")
+        digest = sha256_file(EXE)
+        if not ver_exe.exists() or sha256_file(ver_exe) != digest:
+            shutil.copy2(EXE, ver_exe)
         payload["launcher"] = {
             "version": version,
-            "url": f"{RAW}/dist/JLauncher.exe",
-            "sha256": sha256_file(EXE),
+            "url": f"{RAW}/dist/{quote(ver_exe.name)}",
+            "sha256": digest,
         }
-        print(f"Лаунчер: v{version}, SHA256 {payload['launcher']['sha256'][:16]}…")
+        print(f"Лаунчер: v{version}, SHA256 {digest[:16]}…")
     else:
         print(f"ВНИМАНИЕ: {EXE} нет — блок launcher не добавлен. Соберите build.bat.")
 
     mods = []
     if MODS_DIR.exists():
         for jar in sorted(MODS_DIR.glob("*.jar")):
+            s1 = sha1_file(jar)
+            store = MODS_DIR / "files" / f"{s1}.jar"
+            store.parent.mkdir(exist_ok=True)
+            if not store.exists():
+                shutil.copy2(jar, store)
             mods.append({"name": jar.name,
-                         "url": f"{RAW}/mods/{quote(jar.name)}",
-                         "sha1": sha1_file(jar)})
+                         "url": f"{RAW}/mods/files/{s1}.jar",
+                         "sha1": s1})
             print(f"Мод: {jar.name} ({jar.stat().st_size // 1024} КБ)")
     payload["mods"] = mods
 
