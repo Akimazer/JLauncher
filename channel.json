@@ -3,10 +3,17 @@
     "news": [
       {
         "date": "31 дек 2026",
+        "icon": "🛡️",
+        "title": "JLauncher v5.2.4",
+        "desc": "Атомарная запись конфига с бэкапом — настройки больше не ломаются при перезапусках.",
+        "hot": true
+      },
+      {
+        "date": "31 дек 2026",
         "icon": "🧹",
         "title": "JLauncher v5.2.3",
         "desc": "Гарантированно убирает моды, ушедшие из канала (фикс вылета CustomSkinLoader у уже скачавших).",
-        "hot": true
+        "hot": false
       },
       {
         "date": "31 дек 2026",
@@ -148,9 +155,9 @@
       }
     ],
     "launcher": {
-      "version": "5.2.3",
-      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.3.exe",
-      "sha256": "e36bec890102c60155cd59167ff46dc24b3bd2b6dc7294fd4baeb61aa28323b2"
+      "version": "5.2.4",
+      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.4.exe",
+      "sha256": "553304b4a1c62a52b377d095e6739d6bb74bdb9075a8ae43f7a995c142bb94df"
     },
     "mods": [
       {
@@ -799,5 +806,5 @@
       }
     ]
   },
-  "sig": "0323f35a0f6c4055b0f5f8f59691ecafa0b85c0e1fb736d52ebcbc0e8cf0384d"
+  "sig": "31e551f6bcde250a97b216f2bb90c2054cb3083198e7ca5385586e2daa39dc1c"
 }

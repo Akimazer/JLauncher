@@ -201,7 +201,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.2.3"
+LAUNCHER_VERSION = "5.2.4"
 DISCORD_CLIENT_ID = "1064442818623447070"          # приложение Jazzer Anarxi
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -385,6 +385,13 @@ def load_config():
             cfg = json.loads(P.config.read_text(encoding="utf-8"))
         except Exception as e:
             logger.error(f"Конфиг: {e}")
+            bak = P.config.with_suffix(".json.bak")
+            if bak.exists():
+                try:
+                    cfg = json.loads(bak.read_text(encoding="utf-8"))
+                    logger.info("Конфиг восстановлен из бэкапа")
+                except Exception:
+                    pass
     cfg.setdefault("channel_url", DEFAULT_CHANNEL_URL)
     return cfg
 
@@ -392,7 +399,14 @@ def load_config():
 def save_config(cfg):
     try:
         P.config.parent.mkdir(parents=True, exist_ok=True)
-        P.config.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+        if P.config.exists():
+            try:
+                shutil.copy2(P.config, P.config.with_suffix(".json.bak"))
+            except Exception:
+                pass
+        tmp = P.config.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, P.config)
     except Exception as e:
         logger.error(f"Запись конфига: {e}")
 
