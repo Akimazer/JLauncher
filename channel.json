@@ -838,8 +838,15 @@
         "sha1": "638d65526c4fb2c1a838e177cc0c170f2bb7d1ca",
         "size": 1343037,
         "project": "jazzer"
+      },
+      {
+        "name": "ConquestReforged-forge-1.20.1-1.7.0.jar",
+        "url": "https://cdn.modrinth.com/data/s93iojuG/versions/dpfs1fNi/ConquestReforged-forge-1.20.1-1.7.0.jar",
+        "sha1": "aeb325076773b492e718ac7e2a6a74afe4044ee8",
+        "size": 237183365,
+        "project": "jazzer"
       }
     ]
   },
-  "sig": "59f17b491216ddbb3e682ff8cb9167633ae76ec62f1f0b1c4ee0def265824ff7"
+  "sig": "9641531691c672069a6c4226a337456d2373c36b79d61c1dc21ee0c793f6b74f"
 }

@@ -44,6 +44,13 @@ CHANNEL = BASE / "channel.json"
 MODS_DIR = BASE / "mods"
 # Паки проектов: (id проекта, папка с jar). Файлы кладутся в mods/files/<sha1>.jar
 MODS_SOURCES = [("jazzer", BASE.parent / "jazzer_pack_1.20.1" / "mods")]
+# Крупные моды (>100 МБ, не лезут в git) — раздаются напрямую с CDN автора
+EXTERNAL_MODS = [
+    {"name": "ConquestReforged-forge-1.20.1-1.7.0.jar",
+     "url": "https://cdn.modrinth.com/data/s93iojuG/versions/dpfs1fNi/ConquestReforged-forge-1.20.1-1.7.0.jar",
+     "local": BASE.parent / "conquest-1.7.0.jar",
+     "project": "jazzer"},
+]
 
 
 def read_source_const(name, literal=True):
@@ -104,6 +111,15 @@ def build_payload():
                          "url": f"{RAW}/mods/files/{s1}.jar",
                          "sha1": s1, "size": jar.stat().st_size, "project": project})
         print(f"Моды проекта {project}: {len(list(src.glob('*.jar')))}")
+    for e in EXTERNAL_MODS:
+        lp = Path(e["local"])
+        if not lp.exists():
+            print(f"ВНИМАНИЕ: внешний мод {e['name']} не найден локально ({lp})")
+            continue
+        mods.append({"name": e["name"], "url": e["url"],
+                     "sha1": sha1_file(lp), "size": lp.stat().st_size,
+                     "project": e["project"]})
+        print(f"Внешний мод: {e['name']} ({lp.stat().st_size // 1048576} МБ) -> {e['url']}")
     payload["mods"] = mods
 
     canon = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
