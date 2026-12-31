@@ -201,7 +201,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.1.7"
+LAUNCHER_VERSION = "5.2.0"
 DISCORD_CLIENT_ID = "123456789012345678"          # ВСТАВЬ СВОЙ ID
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -228,6 +228,7 @@ NO_WINDOW_FLAG = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 class Paths:
     def __init__(self):
+        self.project = "shared"
         self.work = BASE_DIR
         try:
             if BOOTSTRAP.exists():
@@ -254,11 +255,27 @@ class Paths:
         self.manifest = self.cache / "version_manifest.json"
         self.channel = self.cache / "channel.json"
         self.updates = self.data / "updates"
-        self.vault = self.data / "vault"
+        self.vault = self.data / "vault" / self.project
         self.archive = self.data / "mods_archive"
-        self.whitelist = self.data / "mods_whitelist.json"
+        self.whitelist = self.data / f"mods_whitelist_{self.project}.json"
         self.mods = self.game / "mods"
         self.mods_hidden = self.game / ".mods_backup"
+
+    def set_project(self, pid):
+        pid = pid or "shared"
+        if self.project == pid:
+            return
+        self.project = pid
+        legacy = self.data / "vault"
+        new = legacy / pid
+        if legacy.exists() and not new.exists():
+            encs = list(legacy.glob("*.enc"))
+            if encs:
+                new.mkdir(parents=True, exist_ok=True)
+                for f in encs:
+                    f.rename(new / f.name)
+        self.vault = new
+        self.whitelist = self.data / f"mods_whitelist_{pid}.json"
 
     def save_work(self, new_work):
         self.work = Path(new_work)
@@ -432,7 +449,7 @@ DEFAULT_PROJECTS = [
     {"id": "jazzer", "name": "JAZZER", "full_desc": "Мрачное фэнтези. Магия, руины и то, что живёт под ними.",
      "color": "#2e1065", "color2": "#7c4dff", "accent": "#8b5cf6", "accent_hi": "#a78bfa",
      "icon": "🧙", "tags": ["RPG", "Магия", "Forge"], "bg_pattern": "fantasy",
-     "mc_version": "1.20.1", "mod_loader": "forge", "forge_version": "47.4.10"},
+     "mc_version": "1.20.1", "mod_loader": "forge", "forge_version": "47.4.20"},
     {"id": "ginmin", "name": "GINMIN", "full_desc": "Индустриальный постапокалипсис. Конвейеры, ржавчина, реакторы.",
      "color": "#431407", "color2": "#ff6d3a", "accent": "#f97316", "accent_hi": "#fb923c",
      "icon": "🔧", "tags": ["Техно", "Create", "Forge"], "bg_pattern": "industrial",
@@ -1749,9 +1766,15 @@ class JLauncher(ctk.CTk):
                 self._do_update()
         mods = pl.get("mods")
         if isinstance(mods, list) and mods and not self.is_launching:
+            pid = (self.current_project or {}).get("id")
+            mods = [m for m in mods if not m.get("project") or m["project"] == pid
+                    or (isinstance(m.get("project"), list) and pid in m["project"])]
+        if isinstance(mods, list) and mods and not self.is_launching:
             def work():
                 a, e = sync_mods(mods, self._set_status)
                 if a:
+                    prepare_mods(self._set_status)
+                    generate_whitelist_from_vault()
                     self._set_status(f"📦 Из канала: {a} модов" + (f", {e} ошибок" if e else ""),
                                      "success" if not e else "warning")
             threading.Thread(target=work, daemon=True).start()
@@ -2309,6 +2332,10 @@ class JLauncher(ctk.CTk):
             self.java_info_var.set(f"нужна {req}"); self.java_info.configure(text_color=self.colors["err"])
 
     def _select_project(self, proj):
+        P.set_project(proj["id"])
+        if not self.is_launching:
+            purge_mods()
+            prepare_mods()
         self.current_project = proj
         self._java_autofix_done = False
         self.accent = proj.get("accent", "#6366f1")

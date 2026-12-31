@@ -42,6 +42,8 @@ EXE = BASE / "dist" / "JLauncher.exe"
 PAYLOAD = BASE / "channel_payload.json"
 CHANNEL = BASE / "channel.json"
 MODS_DIR = BASE / "mods"
+# Паки проектов: (id проекта, папка с jar). Файлы кладутся в mods/files/<sha1>.jar
+MODS_SOURCES = [("jazzer", BASE.parent / "jazzer_pack_1.20.1" / "mods")]
 
 
 def read_source_const(name, literal=True):
@@ -89,17 +91,19 @@ def build_payload():
         print(f"ВНИМАНИЕ: {EXE} нет — блок launcher не добавлен. Соберите build.bat.")
 
     mods = []
-    if MODS_DIR.exists():
-        for jar in sorted(MODS_DIR.glob("*.jar")):
+    for project, src in MODS_SOURCES:
+        if not src.exists():
+            continue
+        for jar in sorted(src.glob("*.jar")):
             s1 = sha1_file(jar)
             store = MODS_DIR / "files" / f"{s1}.jar"
-            store.parent.mkdir(exist_ok=True)
+            store.parent.mkdir(parents=True, exist_ok=True)
             if not store.exists():
                 shutil.copy2(jar, store)
             mods.append({"name": jar.name,
                          "url": f"{RAW}/mods/files/{s1}.jar",
-                         "sha1": s1})
-            print(f"Мод: {jar.name} ({jar.stat().st_size // 1024} КБ)")
+                         "sha1": s1, "project": project})
+        print(f"Моды проекта {project}: {len(list(src.glob('*.jar')))}")
     payload["mods"] = mods
 
     canon = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
