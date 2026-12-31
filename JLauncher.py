@@ -201,8 +201,8 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.2.1"
-DISCORD_CLIENT_ID = "123456789012345678"          # ВСТАВЬ СВОЙ ID
+LAUNCHER_VERSION = "5.2.2"
+DISCORD_CLIENT_ID = "1064442818623447070"          # приложение Jazzer Anarxi
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
 DEFAULT_CHANNEL_URL = "https://raw.githubusercontent.com/Akimazer/JLauncher/main/channel.json"
@@ -1511,6 +1511,11 @@ def find_game_version(p):
             if (d / f"{c}.json").exists() and (d / f"{c}.jar").exists():
                 return c
         return None
+    fv = p.get("forge_version", "")
+    for n in (f"{vid}-forge-{fv}", f"forge-{vid}-{fv}"):
+        d = vd / n
+        if (d / f"{n}.json").exists():
+            return n
     for d in vd.iterdir():
         if d.is_dir() and "forge" in d.name.lower() and vid in d.name.lower() and list(d.glob("*.json")):
             return d.name
@@ -1804,8 +1809,24 @@ class JLauncher(ctk.CTk):
                         self._set_status(f"📦 Моды {d}/{t} ({int(100 * d / t) if t else 100}%) · {name}",
                                          "warning")))
                 a, e = sync_mods(mods, self._set_status, prog)
+                cfg = load_config()
+                pid = (self.current_project or {}).get("id")
+                prev = (cfg.get("channel_mods") or {}).get(pid, [])
+                desired = [m["name"] for m in mods]
+                remove = set(prev) - set(desired)
+                if remove:
+                    for vf in list(P.vault.glob("*.enc")):
+                        if get_vault_mod_name(vf) in remove:
+                            vf.unlink()
+                    for name in remove:
+                        for p in (P.archive / name, P.mods / name):
+                            try: p.unlink()
+                            except Exception: pass
+                    self._set_status(f"🗑️ Убрано из канала: {len(remove)} модов", "warning")
+                cfg.setdefault("channel_mods", {})[pid] = desired
+                save_config(cfg)
                 self.after(0, lambda: self._set_progress(1.0))
-                if a:
+                if a or remove:
                     prepare_mods(self._set_status)
                     generate_whitelist_from_vault()
                     self._set_status(f"📦 Из канала: {a} модов" + (f", {e} ошибок" if e else ""),
@@ -2446,8 +2467,7 @@ class JLauncher(ctk.CTk):
     def _update_rpc(self, state="", details="", start_time=None):
         if self.rpc:
             try:
-                self.rpc.update(state=state, details=details, large_image="logo",
-                                large_text=LAUNCHER_NAME, start=start_time,
+                self.rpc.update(state=state, details=details, start=start_time,
                                 buttons=[{"label": "Наш Discord",
                                           "url": "https://discord.gg/uzfpJCpxGv"}])
             except Exception:
@@ -2528,6 +2548,15 @@ class JLauncher(ctk.CTk):
                         self.after(0, lambda: self._msg("💀 ПРОВЕРКА МОДОВ", txt, "error"))
                         self._set_status("❌ МОДЫ НЕ ПРОШЛИ ПРОВЕРКУ", "error")
                         purge_mods(); self._set_progress(1.0); self._set_play_button_state(False); return
+                if proj.get("mod_loader") == "forge":
+                    fv = proj.get("forge_version", "47.4.10")
+                    vid0 = resolved_version_for(proj)
+                    if not any((P.game / "versions" / n / f"{n}.json").exists()
+                               for n in (f"{vid0}-forge-{fv}", f"forge-{vid0}-{fv}")):
+                        self._set_status(f"⚙️ Доустановка Forge {fv}...", "warning")
+                        if not install_forge(vid0, fv, java, self._set_status):
+                            self._set_status("❌ Forge не установлен", "error")
+                            self._set_progress(1.0); self._set_play_button_state(False); return
                 iid = find_game_version(proj)
                 self._set_status(f"🎮 Запуск {iid}...", "success")
                 cmd = get_minecraft_command(proj, self.nickname_var.get(), str(self.ram_var.get()), java)

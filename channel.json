@@ -3,10 +3,17 @@
     "news": [
       {
         "date": "31 дек 2026",
+        "icon": "🩹",
+        "title": "JLauncher v5.2.2",
+        "desc": "Фикс вылета CustomSkinLoader, авто-доустановка Forge 47.4.20, Discord-статус Jazzer Anarxi.",
+        "hot": true
+      },
+      {
+        "date": "31 дек 2026",
         "icon": "🛠️",
         "title": "JLauncher v5.2.1",
-        "desc": "Подтверждение скачивания модов и понятный прогресс, кнопка «Скопировать ошибку» при вылете, Discord-статус.",
-        "hot": true
+        "desc": "Подтверждение скачивания модов и понятный прогресс, кнопка «Скопировать ошибку» при вылете.",
+        "hot": false
       },
       {
         "date": "31 дек 2026",
@@ -134,9 +141,9 @@
       }
     ],
     "launcher": {
-      "version": "5.2.1",
-      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.1.exe",
-      "sha256": "b4ff9d799568316b310de4d9ca1a38a915fe8941955ce6bcfdf33ec1e5ffd4d3"
+      "version": "5.2.2",
+      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.2.exe",
+      "sha256": "c902ab79ef6cf490e93fbd51986cf554a09dca933bee47e40394fdf95be03e2b"
     },
     "mods": [
       {
@@ -298,13 +305,6 @@
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/088d7c7066e0471cb2f538a9cf1c2a5471cca0ad.jar",
         "sha1": "088d7c7066e0471cb2f538a9cf1c2a5471cca0ad",
         "size": 10846030,
-        "project": "jazzer"
-      },
-      {
-        "name": "CustomSkinLoader_Universal-15.2.jar",
-        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/3f9da8a0969866b264eab3519638e4a31c1e6c6f.jar",
-        "sha1": "3f9da8a0969866b264eab3519638e4a31c1e6c6f",
-        "size": 224975,
         "project": "jazzer"
       },
       {
@@ -792,5 +792,5 @@
       }
     ]
   },
-  "sig": "810d1622f02c61e254c541018645658fa699c3771a2302ddf7ada53e49eef4fa"
+  "sig": "1c6eec82e23fcbb859eb0382331f1d3f1c281e13cd5d68519341b12ae593ab0d"
 }
