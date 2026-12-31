@@ -201,7 +201,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.2.0"
+LAUNCHER_VERSION = "5.2.1"
 DISCORD_CLIENT_ID = "123456789012345678"          # ВСТАВЬ СВОЙ ID
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -1334,15 +1334,16 @@ def download_dependency_cascade(mod_id, mc="1.20.1", cb=None):
     return False
 
 
-def sync_mods(mod_list, cb=None):
+def sync_mods(mod_list, cb=None, progress=None):
     added = errors = 0
     tmpd = P.data / "_sync_mods"; tmpd.mkdir(parents=True, exist_ok=True)
     known = {get_vault_mod_name(v) for v in P.vault.glob("*.enc")}
     known.discard(None)
-    for m in mod_list or []:
+    pending = [m for m in (mod_list or [])
+               if m.get("name") and m.get("url") and m["name"] not in known]
+    for i, m in enumerate(pending):
         name, url, sha1 = m.get("name"), m.get("url"), m.get("sha1")
-        if not name or not url or name in known:
-            continue
+        if progress: progress(i, len(pending), name)
         if cb: cb(f"📦 Мод {name}...", "warning")
         tp = tmpd / name
         if smart_download(url, str(tp), sha1=sha1):
@@ -1707,11 +1708,14 @@ class JLauncher(ctk.CTk):
         self.upd_var = ctk.StringVar(value="")
         P.ensure()
         self.rpc = None
-        try:
-            self.rpc = Presence(DISCORD_CLIENT_ID)
-            self.rpc.connect()
-        except Exception:
-            pass
+        cfg0 = load_config()
+        cid = cfg0.get("discord_client_id") or DISCORD_CLIENT_ID
+        if cid and cid != "123456789012345678" and cfg0.get("discord_rpc", True):
+            try:
+                self.rpc = Presence(cid)
+                self.rpc.connect()
+            except Exception:
+                self.rpc = None
         self._build()
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self._select_project(PROJECTS[0])
@@ -1770,13 +1774,44 @@ class JLauncher(ctk.CTk):
             mods = [m for m in mods if not m.get("project") or m["project"] == pid
                     or (isinstance(m.get("project"), list) and pid in m["project"])]
         if isinstance(mods, list) and mods and not self.is_launching:
+            known = {get_vault_mod_name(v) for v in P.vault.glob("*.enc")}
+            known.discard(None)
+            pending = [m for m in mods if m.get("name") and m["name"] not in known]
+            if pending:
+                sig = hashlib.sha256(json.dumps(
+                    [[m.get("name"), m.get("sha1")] for m in pending],
+                    sort_keys=True).encode()).hexdigest()[:16]
+                cfg = load_config()
+                if cfg.get("mods_approved") != sig:
+                    mb = sum(m.get("size", 0) for m in pending) / 1024 / 1024
+                    size_txt = f" (~{mb:.0f} МБ)" if mb else ""
+                    pname = (self.current_project or {}).get("name", "")
+                    ok = self._confirm("Скачивание модов",
+                                       f"Для сборки {pname} нужно скачать {len(pending)} модов{size_txt}.\n"
+                                       "Скачивание начнётся сразу после подтверждения.\nПродолжить?")
+                    if not ok:
+                        self._set_status("📦 Скачивание модов отменено пользователем", "warning")
+                        pending = []
+                    else:
+                        cfg["mods_approved"] = sig; save_config(cfg)
+            mods = pending
+        if isinstance(mods, list) and mods and not self.is_launching:
+            self._update_rpc(state="Скачивает моды", details=f"{len(mods)} шт.")
             def work():
-                a, e = sync_mods(mods, self._set_status)
+                def prog(d, t, name):
+                    self.after(0, lambda: (
+                        self._set_progress(d / t if t else 1.0),
+                        self._set_status(f"📦 Моды {d}/{t} ({int(100 * d / t) if t else 100}%) · {name}",
+                                         "warning")))
+                a, e = sync_mods(mods, self._set_status, prog)
+                self.after(0, lambda: self._set_progress(1.0))
                 if a:
                     prepare_mods(self._set_status)
                     generate_whitelist_from_vault()
                     self._set_status(f"📦 Из канала: {a} модов" + (f", {e} ошибок" if e else ""),
                                      "success" if not e else "warning")
+                self._update_rpc(state="В главном меню",
+                                 details=(self.current_project or {}).get("name", ""))
             threading.Thread(target=work, daemon=True).start()
 
     def _do_update(self):
@@ -1850,16 +1885,24 @@ class JLauncher(ctk.CTk):
         except Exception:
             pass
 
-    def _msg(self, title, message, kind="info", parent=None):
+    def _msg(self, title, message, kind="info", parent=None, copy_text=None):
         d, f = self._dialog(title, 540, 390, parent)
         if d is None:
             return
         col = {"info": self.accent, "error": self.colors["err"], "warning": self.colors["warn"],
                "success": self.colors["ok"]}.get(kind, self.accent)
         ico = {"info": "ℹ️", "error": "❌", "warning": "⚠️", "success": "✅"}.get(kind, "ℹ️")
-        ctk.CTkButton(f, text="Понятно", command=d.destroy, fg_color=self.accent,
+        bf = ctk.CTkFrame(f, fg_color="transparent"); bf.pack(side="bottom", pady=(0, 12))
+        ctk.CTkButton(bf, text="Понятно", command=d.destroy, fg_color=self.accent,
                       hover_color=self.accent_hi, width=130, height=36, corner_radius=9,
-                      font=self.font_b).pack(side="bottom", pady=(0, 12))
+                      font=self.font_b).pack(side="left", padx=6)
+        if copy_text:
+            def cp():
+                self.clipboard_clear(); self.clipboard_append(copy_text)
+            ctk.CTkButton(bf, text="📋 Скопировать ошибку", command=cp,
+                          fg_color=self.colors["card"], hover_color=self.colors["card_hi"],
+                          width=180, height=36, corner_radius=9,
+                          font=self.font_b).pack(side="left", padx=6)
         ctk.CTkLabel(f, text=ico, font=("Segoe UI Emoji", 30), text_color=col).pack(pady=(10, 2))
         ctk.CTkLabel(f, text=title, font=self.font_h, text_color=self.colors["text"]).pack()
         b = ctk.CTkTextbox(f, height=175, font=self.font_t, fg_color=self.colors["card"],
@@ -2404,7 +2447,9 @@ class JLauncher(ctk.CTk):
         if self.rpc:
             try:
                 self.rpc.update(state=state, details=details, large_image="logo",
-                                large_text=LAUNCHER_NAME, start=start_time)
+                                large_text=LAUNCHER_NAME, start=start_time,
+                                buttons=[{"label": "Наш Discord",
+                                          "url": "https://discord.gg/uzfpJCpxGv"}])
             except Exception:
                 pass
 
@@ -2506,11 +2551,19 @@ class JLauncher(ctk.CTk):
                     self._set_status(f"⚠️ Игра вылетела (код {rc})", "error")
                     try:
                         with open(lp, encoding="utf-8", errors="ignore") as fh:
-                            tail = "".join(fh.readlines()[-18:])
+                            tail = "".join(fh.readlines()[-60:])
                     except Exception:
                         tail = "Лог недоступен."
-                    self.after(0, lambda: self._msg("Игра вылетела",
-                                                    f"Код: {rc}\n\n{tail}\n\nЛог: {lp}", "error"))
+                    crash = ""
+                    crdir = P.game / "crash-reports"
+                    if crdir.exists():
+                        crs = sorted(crdir.glob("*.txt"), key=lambda p: p.stat().st_mtime)
+                        if crs:
+                            crash = crs[-1].read_text(encoding="utf-8", errors="ignore")[-4000:]
+                    full = (f"JLauncher {LAUNCHER_VERSION} | Minecraft {iid} | код выхода {rc}\n"
+                            f"Лог: {lp}\n\n--- хвост лога игры ---\n{tail}\n\n"
+                            f"--- crash-report ---\n{crash or 'нет файла'}")
+                    self.after(0, lambda: self._msg("Игра вылетела", full, "error", copy_text=full))
                 if proj.get("mod_loader") == "forge":
                     hide_mods()
                 self._update_rpc(state="В главном меню", details=proj.get("name", ""))

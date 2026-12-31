@@ -102,7 +102,7 @@ def build_payload():
                 shutil.copy2(jar, store)
             mods.append({"name": jar.name,
                          "url": f"{RAW}/mods/files/{s1}.jar",
-                         "sha1": s1, "project": project})
+                         "sha1": s1, "size": jar.stat().st_size, "project": project})
         print(f"Моды проекта {project}: {len(list(src.glob('*.jar')))}")
     payload["mods"] = mods
 
