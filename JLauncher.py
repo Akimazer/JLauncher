@@ -22,6 +22,13 @@ from urllib3.util.retry import Retry
 import webbrowser
 import urllib3
 
+def _clean_reexec_env():
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("_MEIPASS2", "_PYI_PARENT_PROCESS_LEVEL")}
+    env["_JL_REEXEC"] = "1"
+    return env
+
+
 def _restart_if_foreign_meipass():
     # Старый exe при самообновлении передаёт свой _MEIPASS2 и удаляет эту
     # папку при выходе. Если распаковка исчезла — перезапуск с чистой.
@@ -29,9 +36,9 @@ def _restart_if_foreign_meipass():
         return
     if (Path(sys._MEIPASS) / "customtkinter" / "assets" / "themes" / "blue.json").exists():
         return
-    os.environ.pop("_MEIPASS2", None)
-    os.environ["_JL_REEXEC"] = "1"
-    os.execv(sys.executable, [sys.executable] + sys.argv[1:])
+    subprocess.Popen([sys.executable] + sys.argv[1:], env=_clean_reexec_env(),
+                     creationflags=0x00000008)
+    os._exit(0)
 
 
 _restart_if_foreign_meipass()
@@ -194,7 +201,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.1.6"
+LAUNCHER_VERSION = "5.1.7"
 DISCORD_CLIENT_ID = "123456789012345678"          # ВСТАВЬ СВОЙ ID
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -1784,7 +1791,8 @@ class JLauncher(ctk.CTk):
                 pass
         hide_mods()
         try:
-            env = {k: v for k, v in os.environ.items() if k != "_MEIPASS2"}
+            env = {k: v for k, v in os.environ.items()
+                   if k not in ("_MEIPASS2", "_PYI_PARENT_PROCESS_LEVEL")}
             subprocess.Popen(cmd, creationflags=NO_WINDOW_FLAG, env=env)
         except Exception as e:
             logger.error(f"Перезапуск: {e}")
