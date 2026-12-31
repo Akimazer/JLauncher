@@ -22,12 +22,19 @@ from urllib3.util.retry import Retry
 import webbrowser
 import urllib3
 
-# После самообновления старый exe передаёт нам свой _MEIPASS2 и удаляет эту
-# временную папку при выходе — перезапускаемся с чистой распаковкой.
-if getattr(sys, "frozen", False) and os.environ.get("_MEIPASS2"):
-    if not (Path(os.environ["_MEIPASS2"]) / "customtkinter" / "assets" / "themes" / "blue.json").exists():
-        os.environ.pop("_MEIPASS2", None)
-        os.execv(sys.executable, [sys.executable] + sys.argv[1:])
+def _restart_if_foreign_meipass():
+    # Старый exe при самообновлении передаёт свой _MEIPASS2 и удаляет эту
+    # папку при выходе. Если распаковка исчезла — перезапуск с чистой.
+    if not getattr(sys, "frozen", False) or os.environ.get("_JL_REEXEC"):
+        return
+    if (Path(sys._MEIPASS) / "customtkinter" / "assets" / "themes" / "blue.json").exists():
+        return
+    os.environ.pop("_MEIPASS2", None)
+    os.environ["_JL_REEXEC"] = "1"
+    os.execv(sys.executable, [sys.executable] + sys.argv[1:])
+
+
+_restart_if_foreign_meipass()
 
 # =========================================================================
 #  СЕТЕВОЙ СЛОЙ
@@ -187,7 +194,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.1.5"
+LAUNCHER_VERSION = "5.1.6"
 DISCORD_CLIENT_ID = "123456789012345678"          # ВСТАВЬ СВОЙ ID
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -1628,6 +1635,7 @@ cleanup_old_binary()
 class JLauncher(ctk.CTk):
     def __init__(self, open_admin=False):
         super().__init__()
+        _restart_if_foreign_meipass()
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("blue")
         self.title(f"{LAUNCHER_NAME} v{LAUNCHER_VERSION}")
