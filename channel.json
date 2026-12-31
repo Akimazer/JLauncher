@@ -308,6 +308,13 @@
         "project": "jazzer"
       },
       {
+        "name": "CraterLib-Forge-1.20-3.1.4.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/f7cae4061d4052094d1564b596c1a07615cdab6d.jar",
+        "sha1": "f7cae4061d4052094d1564b596c1a07615cdab6d",
+        "size": 1484447,
+        "project": "jazzer"
+      },
+      {
         "name": "curios-forge-5.14.1+1.20.1.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/452175b95ad3db6ff58bb8968f6bf7a9d1e0f480.jar",
         "sha1": "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480",
@@ -546,6 +553,13 @@
         "project": "jazzer"
       },
       {
+        "name": "melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/e0942d396a70c09038e6c2e5e1da6505178249b8.jar",
+        "sha1": "e0942d396a70c09038e6c2e5e1da6505178249b8",
+        "size": 37178,
+        "project": "jazzer"
+      },
+      {
         "name": "mezz_config-1.20.1-forge-0.7.6.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/e41e9c7399c6ea24e3766f7c9f33f6e0711e2783.jar",
         "sha1": "e41e9c7399c6ea24e3766f7c9f33f6e0711e2783",
@@ -641,6 +655,13 @@
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/378cc9730d1f11cd4c50add96263baccacdb4942.jar",
         "sha1": "378cc9730d1f11cd4c50add96263baccacdb4942",
         "size": 102164,
+        "project": "jazzer"
+      },
+      {
+        "name": "Prism-1.20.1-forge-1.0.5.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/bcb4bbb1052f49ed4fe6e7d5d7f91f68d45c3fe3.jar",
+        "sha1": "bcb4bbb1052f49ed4fe6e7d5d7f91f68d45c3fe3",
+        "size": 52205,
         "project": "jazzer"
       },
       {
@@ -806,5 +827,5 @@
       }
     ]
   },
-  "sig": "31e551f6bcde250a97b216f2bb90c2054cb3083198e7ca5385586e2daa39dc1c"
+  "sig": "22b7cbf0e2c2c66eb1c59de26520b53d2be10c5b4c4f0d2e32c6b85f18cf5633"
 }
