@@ -329,6 +329,13 @@
         "project": "jazzer"
       },
       {
+        "name": "creraces-1.20.1-1.1.9pre2.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/4b18bf614ce9a54e7f571f78bbad9ed612e4f73b.jar",
+        "sha1": "4b18bf614ce9a54e7f571f78bbad9ed612e4f73b",
+        "size": 20287156,
+        "project": "jazzer"
+      },
+      {
         "name": "curios-forge-5.14.1+1.20.1.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/452175b95ad3db6ff58bb8968f6bf7a9d1e0f480.jar",
         "sha1": "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480",
@@ -354,6 +361,13 @@
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/58d5d44ee88c754567f5e37b564b94342f2cf88b.jar",
         "sha1": "58d5d44ee88c754567f5e37b564b94342f2cf88b",
         "size": 29747257,
+        "project": "jazzer"
+      },
+      {
+        "name": "Dungeon-Realm-1.20.1-1.1.3.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/0a7783e971bf78edc98445f43a75dbff2411c739.jar",
+        "sha1": "0a7783e971bf78edc98445f43a75dbff2411c739",
+        "size": 4130892,
         "project": "jazzer"
       },
       {
@@ -434,6 +448,13 @@
         "project": "jazzer"
       },
       {
+        "name": "flan-1.20.1-1.11.16-forge.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/be83187dd6717029930e8ca7c1109f4bcd5cf870.jar",
+        "sha1": "be83187dd6717029930e8ca7c1109f4bcd5cf870",
+        "size": 894692,
+        "project": "jazzer"
+      },
+      {
         "name": "FramedBlocks-9.4.3.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/740c0feaab75455f32df7e137389f77c83fb490c.jar",
         "sha1": "740c0feaab75455f32df7e137389f77c83fb490c",
@@ -504,6 +525,13 @@
         "project": "jazzer"
       },
       {
+        "name": "jousting-1.20.1-v1.0.9.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/a1d3ddd3cb90c85f4cb4f95581827c4892168983.jar",
+        "sha1": "a1d3ddd3cb90c85f4cb4f95581827c4892168983",
+        "size": 63189,
+        "project": "jazzer"
+      },
+      {
         "name": "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/2019d821bed9071daabed43979433a5473ceee49.jar",
         "sha1": "2019d821bed9071daabed43979433a5473ceee49",
@@ -546,6 +574,13 @@
         "project": "jazzer"
       },
       {
+        "name": "lightblocks-1.20.1-1.0.1.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/1eed73e17e6f6a0330a7ec7223664ae15c62ea93.jar",
+        "sha1": "1eed73e17e6f6a0330a7ec7223664ae15c62ea93",
+        "size": 78607,
+        "project": "jazzer"
+      },
+      {
         "name": "lootbeams-1.20.1-1.2.2.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/2e32454be3a099299a3256f5a2e9a5deac04b4cb.jar",
         "sha1": "2e32454be3a099299a3256f5a2e9a5deac04b4cb",
@@ -581,6 +616,13 @@
         "project": "jazzer"
       },
       {
+        "name": "Mine_and_Slash-1.20.1-6.3.7.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/9ad4aa6aa618471db30216f957bf79a9a26e2094.jar",
+        "sha1": "9ad4aa6aa618471db30216f957bf79a9a26e2094",
+        "size": 7799163,
+        "project": "jazzer"
+      },
+      {
         "name": "minimotd-reforged-mc1.19.4+1.20.x-2.0.13.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/c2010c81e381601b4519406ddb1bff0687dafc92.jar",
         "sha1": "c2010c81e381601b4519406ddb1bff0687dafc92",
@@ -606,6 +648,13 @@
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/20d25f57785273b9aaf8f63b6b84b650a8ae0ffc.jar",
         "sha1": "20d25f57785273b9aaf8f63b6b84b650a8ae0ffc",
         "size": 1426999,
+        "project": "jazzer"
+      },
+      {
+        "name": "mutil-1.20.1-6.3.0.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/29a233bbe5b156f16bfe67e402681a490c843062.jar",
+        "sha1": "29a233bbe5b156f16bfe67e402681a490c843062",
+        "size": 100449,
         "project": "jazzer"
       },
       {
@@ -672,6 +721,13 @@
         "project": "jazzer"
       },
       {
+        "name": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/16808f94a41d45d8e986b4e4ea6b02ba57fa058a.jar",
+        "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+        "size": 181437,
+        "project": "jazzer"
+      },
+      {
         "name": "Prism-1.20.1-forge-1.0.5.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/bcb4bbb1052f49ed4fe6e7d5d7f91f68d45c3fe3.jar",
         "sha1": "bcb4bbb1052f49ed4fe6e7d5d7f91f68d45c3fe3",
@@ -735,6 +791,13 @@
         "project": "jazzer"
       },
       {
+        "name": "swashbucklers! 2.6.6B 1.20.1.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/4bfa399bcb2e8ceed71c3801b2921733a3531134.jar",
+        "sha1": "4bfa399bcb2e8ceed71c3801b2921733a3531134",
+        "size": 1600039,
+        "project": "jazzer"
+      },
+      {
         "name": "table_top_craft-forge-1.20.1-6.1.2.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/c833b6cc08573029670cee326cb684c2ba344818.jar",
         "sha1": "c833b6cc08573029670cee326cb684c2ba344818",
@@ -753,6 +816,20 @@
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/ee0e4263fe48320ee6a79939be7299497f695744.jar",
         "sha1": "ee0e4263fe48320ee6a79939be7299497f695744",
         "size": 107575,
+        "project": "jazzer"
+      },
+      {
+        "name": "tetra-1.20.1-6.17.1.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/d615d9b5a85ff0191120bbd1832da2a3b74149cf.jar",
+        "sha1": "d615d9b5a85ff0191120bbd1832da2a3b74149cf",
+        "size": 4125744,
+        "project": "jazzer"
+      },
+      {
+        "name": "The-Harvest-1.20.1-1.1.1.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/a9b7ddefa7572cadbb125b29a3f06dc368f2d315.jar",
+        "sha1": "a9b7ddefa7572cadbb125b29a3f06dc368f2d315",
+        "size": 417011,
         "project": "jazzer"
       },
       {
@@ -795,6 +872,13 @@
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/0c7f0360fc5324a2c29591a22d827ff5e536cc00.jar",
         "sha1": "0c7f0360fc5324a2c29591a22d827ff5e536cc00",
         "size": 192170,
+        "project": "jazzer"
+      },
+      {
+        "name": "voicechat-forge-1.20.1-2.6.28.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/7b2fedf13d3d6393e8a5320092f15c861a03ce71.jar",
+        "sha1": "7b2fedf13d3d6393e8a5320092f15c861a03ce71",
+        "size": 4941883,
         "project": "jazzer"
       },
       {
@@ -848,5 +932,5 @@
       }
     ]
   },
-  "sig": "9641531691c672069a6c4226a337456d2373c36b79d61c1dc21ee0c793f6b74f"
+  "sig": "0fc2056c6e7fbcf87f49d60c52855aee78cebcd3d092227bd586158f22b15433"
 }
