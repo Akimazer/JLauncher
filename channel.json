@@ -4,8 +4,8 @@
       {
         "date": "31 дек 2026",
         "icon": "🎨",
-        "title": "JLauncher v5.1.2",
-        "desc": "Фирменная иконка, кнопки Discord и ВК, исправлен перезапуск после обновления.",
+        "title": "JLauncher v5.1.3",
+        "desc": "Фирменная иконка, кнопки Discord и ВК, мгновенные обновления канала, фикс перезапуска.",
         "hot": true
       },
       {
@@ -120,11 +120,11 @@
       }
     ],
     "launcher": {
-      "version": "5.1.2",
+      "version": "5.1.3",
       "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher.exe",
-      "sha256": "f8f60dfbc2bde8e227ac3ee4d91da78287a00d3ef90cdd30d21092efbe212b03"
+      "sha256": "fb4e1cc3464b31a95b73440ebfa0f361561518076522075fa4ad7270177bca14"
     },
     "mods": []
   },
-  "sig": "67abe69c6542f140d4bbcf5b70528267e2acb423e7383fac099dbba9331f9cb3"
+  "sig": "f429bd9f3cd5ec4878bb58c872e3c15e59abc0b0a1fd4c528ad64bd0044c15eb"
 }
