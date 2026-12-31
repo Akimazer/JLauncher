@@ -308,6 +308,13 @@
         "project": "jazzer"
       },
       {
+        "name": "Connector-1.0.0-beta.49+1.20.1.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/2b167110353c0622939a674b80ae35b1ed6b5625.jar",
+        "sha1": "2b167110353c0622939a674b80ae35b1ed6b5625",
+        "size": 5046109,
+        "project": "jazzer"
+      },
+      {
         "name": "Corgilib-Forge-1.20.1-4.0.3.6.jar",
         "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/dc26327631fa34c25139e2d3c95b3274e8978336.jar",
         "sha1": "dc26327631fa34c25139e2d3c95b3274e8978336",
@@ -932,5 +939,5 @@
       }
     ]
   },
-  "sig": "0fc2056c6e7fbcf87f49d60c52855aee78cebcd3d092227bd586158f22b15433"
+  "sig": "beaf661ac2de0ba64ac1069bb0ed88c29ade13dcb8d876309f632516998bc630"
 }
