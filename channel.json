@@ -3,10 +3,17 @@
     "news": [
       {
         "date": "31 дек 2026",
+        "icon": "🔄",
+        "title": "JLauncher v5.2.5",
+        "desc": "Кнопка «Проверить обновления» и проверка канала без кэша GitHub — обновления видны сразу.",
+        "hot": true
+      },
+      {
+        "date": "31 дек 2026",
         "icon": "🛡️",
         "title": "JLauncher v5.2.4",
         "desc": "Атомарная запись конфига с бэкапом — настройки больше не ломаются при перезапусках.",
-        "hot": true
+        "hot": false
       },
       {
         "date": "31 дек 2026",
@@ -155,9 +162,9 @@
       }
     ],
     "launcher": {
-      "version": "5.2.4",
-      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.4.exe",
-      "sha256": "553304b4a1c62a52b377d095e6739d6bb74bdb9075a8ae43f7a995c142bb94df"
+      "version": "5.2.5",
+      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.5.exe",
+      "sha256": "a1622d69c9f481f9419ee9af1084236977c40297027f080aaceeeb7d1ba48729"
     },
     "mods": [
       {
@@ -827,5 +834,5 @@
       }
     ]
   },
-  "sig": "22b7cbf0e2c2c66eb1c59de26520b53d2be10c5b4c4f0d2e32c6b85f18cf5633"
+  "sig": "d4d57dea956b8b7c3aabd6bc9412f9604adaebbae987eb20729a707cf4524414"
 }

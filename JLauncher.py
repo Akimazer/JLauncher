@@ -201,7 +201,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.2.4"
+LAUNCHER_VERSION = "5.2.5"
 DISCORD_CLIENT_ID = "1064442818623447070"          # приложение Jazzer Anarxi
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -558,6 +558,23 @@ def save_news(news):
         pass
 
 
+def _fresh_channel_env(url):
+    # raw.githubusercontent кэшируется ~5 мин; API отдаёт свежий файл без кэша
+    m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)", url)
+    if not m:
+        return None
+    owner, repo, ref, path = m.groups()
+    try:
+        r = http_session.get(f"https://api.github.com/repos/{owner}/{repo}/contents/{path}?ref={ref}",
+                             timeout=(10, 30), headers={"Accept": "application/vnd.github+json"})
+        if r.status_code != 200:
+            return None
+        import base64
+        return json.loads(base64.b64decode(r.json()["content"]))
+    except Exception:
+        return None
+
+
 def fetch_channel(url, force=False):
     if not url:
         return None, "URL канала не задан"
@@ -570,14 +587,16 @@ def fetch_channel(url, force=False):
         except Exception:
             pass
     env, err = None, ""
-    try:
-        r = http_session.get(url, timeout=(10, 40))
-        if r.status_code == 200:
-            env = r.json()
-        else:
-            err = f"HTTP {r.status_code}"
-    except Exception as e:
-        err = str(e)[:120]
+    env = _fresh_channel_env(url)
+    if env is None:
+        try:
+            r = http_session.get(url, timeout=(10, 40))
+            if r.status_code == 200:
+                env = r.json()
+            else:
+                err = f"HTTP {r.status_code}"
+        except Exception as e:
+            err = str(e)[:120]
     if env is None:
         pl = _cached_channel_payload()
         if pl:
@@ -1858,6 +1877,18 @@ class JLauncher(ctk.CTk):
                                  details=(self.current_project or {}).get("name", ""))
             threading.Thread(target=work, daemon=True).start()
 
+    def _force_check(self):
+        self._set_status("🔄 Проверяю обновления (без кэша)...", "info")
+        def task():
+            url = load_config().get("channel_url", "")
+            pl, err = fetch_channel(url, force=True)
+            if pl:
+                self.after(0, lambda: self._apply_channel(pl))
+                self.after(0, lambda: self._set_status("✅ Канал проверен", "success"))
+            else:
+                self.after(0, lambda: self._set_status(f"Канал: {err}", "warning"))
+        threading.Thread(target=task, daemon=True).start()
+
     def _do_update(self):
         if self.is_launching:
             self._set_status("Обновление отложено: идёт установка/игра", "warning")
@@ -2001,6 +2032,10 @@ class JLauncher(ctk.CTk):
                                      font=self.font_s, height=30, width=150, corner_radius=9,
                                      state="disabled")
         self.upd_btn.pack(side="left", padx=12, pady=(4, 0))
+        self.check_btn = ctk.CTkButton(top, text="🔄 Проверить обновления", command=self._force_check,
+                                       fg_color=self.colors["card"], hover_color=self.colors["card_hi"],
+                                       font=self.font_s, height=30, width=170, corner_radius=9)
+        self.check_btn.pack(side="left", padx=(0, 12), pady=(4, 0))
         self.install_btn = ctk.CTkButton(top, text="📥 Установить", command=self._install_game,
                                          fg_color=self.accent, hover_color=self.accent_hi,
                                          font=self.font_b, width=148, height=34, corner_radius=9)
