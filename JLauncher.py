@@ -201,7 +201,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.2.5"
+LAUNCHER_VERSION = "5.2.6"
 DISCORD_CLIENT_ID = "1064442818623447070"          # приложение Jazzer Anarxi
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -2599,6 +2599,7 @@ class JLauncher(ctk.CTk):
             try:
                 if proj.get("mod_loader") == "forge":
                     prepare_mods(self._set_status)
+                    generate_whitelist_from_vault()
                     clean, viol = check_mods_integrity(self._set_status)
                     if not clean:
                         txt = ("* Санс недоволен.\n\n" +

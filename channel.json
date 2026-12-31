@@ -3,10 +3,17 @@
     "news": [
       {
         "date": "31 дек 2026",
+        "icon": "📋",
+        "title": "JLauncher v5.2.6",
+        "desc": "Whitelist модов всегда сверяется с vault перед запуском — «Санс» больше не ругается на новые моды канала.",
+        "hot": true
+      },
+      {
+        "date": "31 дек 2026",
         "icon": "🔄",
         "title": "JLauncher v5.2.5",
         "desc": "Кнопка «Проверить обновления» и проверка канала без кэша GitHub — обновления видны сразу.",
-        "hot": true
+        "hot": false
       },
       {
         "date": "31 дек 2026",
@@ -162,9 +169,9 @@
       }
     ],
     "launcher": {
-      "version": "5.2.5",
-      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.5.exe",
-      "sha256": "a1622d69c9f481f9419ee9af1084236977c40297027f080aaceeeb7d1ba48729"
+      "version": "5.2.6",
+      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.6.exe",
+      "sha256": "9fa604d7fffc6c6375eb90844d36533de67c7bb0771f59ae414d7d04d76f6ef7"
     },
     "mods": [
       {
@@ -834,5 +841,5 @@
       }
     ]
   },
-  "sig": "d4d57dea956b8b7c3aabd6bc9412f9604adaebbae987eb20729a707cf4524414"
+  "sig": "0772eecdac419c90906ce33b67f21054f11d1e792d9a5e4de4662fc8433a292c"
 }
