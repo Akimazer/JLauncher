@@ -490,10 +490,10 @@
         "project": "jazzer"
       },
       {
-        "name": "jei-1.20.1-forge-15.75.0.244.jar",
-        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/b937806f542099faf1b8df9b88ab425158a55183.jar",
-        "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
-        "size": 6629966,
+        "name": "jei-1.20.1-forge-15.20.0.129.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/eba88424bd28c8bce0e49da13ada71cd47148b47.jar",
+        "sha1": "eba88424bd28c8bce0e49da13ada71cd47148b47",
+        "size": 1409642,
         "project": "jazzer"
       },
       {
@@ -841,5 +841,5 @@
       }
     ]
   },
-  "sig": "49f8558259fc60b2d8c1cee0b2c4b799e46ee23c415140e12f8e996ae882ad4d"
+  "sig": "59f17b491216ddbb3e682ff8cb9167633ae76ec62f1f0b1c4ee0def265824ff7"
 }
