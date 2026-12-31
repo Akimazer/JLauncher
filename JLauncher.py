@@ -180,7 +180,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.1.0"
+LAUNCHER_VERSION = "5.1.1"
 DISCORD_CLIENT_ID = "123456789012345678"          # ВСТАВЬ СВОЙ ID
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -425,8 +425,8 @@ DEFAULT_PROJECTS = [
      "icon": "💀", "tags": ["Анархия", "Vanilla", "PvP"], "bg_pattern": "anarchy",
      "mc_version": "26.3", "mod_loader": "vanilla"},
 ]
-DEFAULT_SOCIALS = [{"name": "VK", "url": "https://vk.com", "icon": "🔵"},
-                   {"name": "Discord", "url": "https://discord.gg", "icon": "💬"}]
+DEFAULT_SOCIALS = [{"name": "VK", "url": "https://vk.ru/jazzerg", "icon": "🔵"},
+                   {"name": "Discord", "url": "https://discord.gg/uzfpJCpxGv", "icon": "💬"}]
 DEFAULT_NEWS = [
     {"date": "18 дек 2026", "icon": "📡", "title": f"{LAUNCHER_NAME} v{LAUNCHER_VERSION}",
      "desc": "Канал обновлений, редактор новостей, скрытый вход.", "hot": True},
@@ -1624,6 +1624,10 @@ class JLauncher(ctk.CTk):
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("blue")
         self.title(f"{LAUNCHER_NAME} v{LAUNCHER_VERSION}")
+        ico = Path(getattr(sys, "_MEIPASS", BASE_DIR)) / "favicon.ico"
+        if ico.exists():
+            # CTk ставит свою иконку через after(200) — перебиваем её позже
+            self.after(250, lambda: self.iconbitmap(str(ico)))
         self.geometry("1300x900")
         self.minsize(1060, 700)
         self.colors = {"bg": "#08080b", "panel": "#101015", "card": "#191921",

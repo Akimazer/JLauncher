@@ -2,11 +2,18 @@
   "payload": {
     "news": [
       {
+        "date": "31 дек 2026",
+        "icon": "🎨",
+        "title": "JLauncher v5.1.1",
+        "desc": "Фирменная иконка лаунчера, кнопки Discord и ВК ведут на наши серверы.",
+        "hot": true
+      },
+      {
         "date": "30 дек 2026",
         "icon": "🚀",
         "title": "JLauncher v5.1.0",
         "desc": "Канал обновлений теперь на GitHub — лаунчер обновляется сам.",
-        "hot": true
+        "hot": false
       },
       {
         "date": "18 дек 2026",
@@ -26,12 +33,12 @@
     "socials": [
       {
         "name": "VK",
-        "url": "https://vk.com",
+        "url": "https://vk.ru/jazzerg",
         "icon": "🔵"
       },
       {
         "name": "Discord",
-        "url": "https://discord.gg",
+        "url": "https://discord.gg/uzfpJCpxGv",
         "icon": "💬"
       }
     ],
@@ -113,11 +120,11 @@
       }
     ],
     "launcher": {
-      "version": "5.1.0",
+      "version": "5.1.1",
       "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher.exe",
-      "sha256": "a945d448d6d61b10bd8122636aac503a5b529f68140985898e411700e39425f0"
+      "sha256": "3b9e669d31bf02a2ca892e2bae582bd51371cca9245505be7ed742fdf2a0aa35"
     },
     "mods": []
   },
-  "sig": "213be1347ea3282cc1bd74906aa80f956e7bdc6515129c2b130f716505eb4285"
+  "sig": "d397c15886e808ceb24c4a0bd29d70c68d2c3750117610635b66f078b4463d69"
 }
