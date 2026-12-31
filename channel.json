@@ -238,10 +238,10 @@
         "project": "jazzer"
       },
       {
-        "name": "armourersworkshop-forge-1.20.1-2.1.4.jar",
-        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/ec6ab778ccfc271a72c865a2b0f8bd2b41d8de70.jar",
-        "sha1": "ec6ab778ccfc271a72c865a2b0f8bd2b41d8de70",
-        "size": 3565266,
+        "name": "armourersworkshop-forge-1.20.1-3.4.0-beta.3.jar",
+        "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/mods/files/6b1cd13fa1d54cf5b78fc987efad3fcbd10ba6ac.jar",
+        "sha1": "6b1cd13fa1d54cf5b78fc987efad3fcbd10ba6ac",
+        "size": 6527569,
         "project": "jazzer"
       },
       {
@@ -841,5 +841,5 @@
       }
     ]
   },
-  "sig": "0772eecdac419c90906ce33b67f21054f11d1e792d9a5e4de4662fc8433a292c"
+  "sig": "49f8558259fc60b2d8c1cee0b2c4b799e46ee23c415140e12f8e996ae882ad4d"
 }
