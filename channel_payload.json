@@ -1,6 +1,7 @@
 {
   "news": [
-    {"date": "31 дек 2026", "icon": "🩹", "title": "JLauncher v5.2.2", "desc": "Фикс вылета CustomSkinLoader, авто-доустановка Forge 47.4.20, Discord-статус Jazzer Anarxi.", "hot": true},
+    {"date": "31 дек 2026", "icon": "🧹", "title": "JLauncher v5.2.3", "desc": "Гарантированно убирает моды, ушедшие из канала (фикс вылета CustomSkinLoader у уже скачавших).", "hot": true},
+    {"date": "31 дек 2026", "icon": "🩹", "title": "JLauncher v5.2.2", "desc": "Авто-доустановка Forge 47.4.20, Discord-статус Jazzer Anarxi.", "hot": false},
     {"date": "31 дек 2026", "icon": "🛠️", "title": "JLauncher v5.2.1", "desc": "Подтверждение скачивания модов и понятный прогресс, кнопка «Скопировать ошибку» при вылете.", "hot": false},
     {"date": "31 дек 2026", "icon": "📦", "title": "JLauncher v5.2.0 + пак JAZZER 1.20.1", "desc": "Лаунчер качает моды JAZZER (87 шт.) сам, Forge 47.4.20. Моды теперь по проектам.", "hot": false},
     {"date": "31 дек 2026", "icon": "🎨", "title": "JLauncher v5.1.7", "desc": "Фирменная иконка лаунчера, кнопки Discord и ВК, надёжные обновления без сбоев.", "hot": false},

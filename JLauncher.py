@@ -201,7 +201,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.2.2"
+LAUNCHER_VERSION = "5.2.3"
 DISCORD_CLIENT_ID = "1064442818623447070"          # приложение Jazzer Anarxi
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -1773,15 +1773,18 @@ class JLauncher(ctk.CTk):
                 pass
             if load_config().get("auto_update", True):
                 self._do_update()
-        mods = pl.get("mods")
-        if isinstance(mods, list) and mods and not self.is_launching:
+        mods_full = pl.get("mods")
+        if isinstance(mods_full, list) and mods_full and not self.is_launching:
             pid = (self.current_project or {}).get("id")
-            mods = [m for m in mods if not m.get("project") or m["project"] == pid
-                    or (isinstance(m.get("project"), list) and pid in m["project"])]
-        if isinstance(mods, list) and mods and not self.is_launching:
+            mods_full = [m for m in mods_full if not m.get("project") or m["project"] == pid
+                         or (isinstance(m.get("project"), list) and pid in m["project"])]
+        else:
+            mods_full = []
+        pending = []
+        if mods_full:
             known = {get_vault_mod_name(v) for v in P.vault.glob("*.enc")}
             known.discard(None)
-            pending = [m for m in mods if m.get("name") and m["name"] not in known]
+            pending = [m for m in mods_full if m.get("name") and m["name"] not in known]
             if pending:
                 sig = hashlib.sha256(json.dumps(
                     [[m.get("name"), m.get("sha1")] for m in pending],
@@ -1796,34 +1799,40 @@ class JLauncher(ctk.CTk):
                                        "Скачивание начнётся сразу после подтверждения.\nПродолжить?")
                     if not ok:
                         self._set_status("📦 Скачивание модов отменено пользователем", "warning")
-                        pending = []
+                        mods_full = []; pending = []
                     else:
                         cfg["mods_approved"] = sig; save_config(cfg)
-            mods = pending
-        if isinstance(mods, list) and mods and not self.is_launching:
-            self._update_rpc(state="Скачивает моды", details=f"{len(mods)} шт.")
+        if mods_full:
+            if pending:
+                self._update_rpc(state="Скачивает моды", details=f"{len(pending)} шт.")
             def work():
                 def prog(d, t, name):
                     self.after(0, lambda: (
                         self._set_progress(d / t if t else 1.0),
                         self._set_status(f"📦 Моды {d}/{t} ({int(100 * d / t) if t else 100}%) · {name}",
                                          "warning")))
-                a, e = sync_mods(mods, self._set_status, prog)
+                a, e = sync_mods(pending, self._set_status, prog)
                 cfg = load_config()
                 pid = (self.current_project or {}).get("id")
-                prev = (cfg.get("channel_mods") or {}).get(pid, [])
-                desired = [m["name"] for m in mods]
-                remove = set(prev) - set(desired)
+                tracked = cfg.get("channel_mods") or {}
+                prev = tracked.get(pid)
+                desired = [m["name"] for m in mods_full]
+                if prev is None:
+                    remove = {get_vault_mod_name(v) for v in P.vault.glob("*.enc")} - set(desired)
+                    remove.discard(None)
+                else:
+                    remove = set(prev) - set(desired)
                 if remove:
                     for vf in list(P.vault.glob("*.enc")):
                         if get_vault_mod_name(vf) in remove:
                             vf.unlink()
                     for name in remove:
-                        for p in (P.archive / name, P.mods / name):
+                        for p in (P.archive / name, P.mods / name, P.mods_hidden / name):
                             try: p.unlink()
                             except Exception: pass
                     self._set_status(f"🗑️ Убрано из канала: {len(remove)} модов", "warning")
-                cfg.setdefault("channel_mods", {})[pid] = desired
+                tracked[pid] = desired
+                cfg["channel_mods"] = tracked
                 save_config(cfg)
                 self.after(0, lambda: self._set_progress(1.0))
                 if a or remove:

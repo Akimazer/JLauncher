@@ -3,10 +3,17 @@
     "news": [
       {
         "date": "31 дек 2026",
+        "icon": "🧹",
+        "title": "JLauncher v5.2.3",
+        "desc": "Гарантированно убирает моды, ушедшие из канала (фикс вылета CustomSkinLoader у уже скачавших).",
+        "hot": true
+      },
+      {
+        "date": "31 дек 2026",
         "icon": "🩹",
         "title": "JLauncher v5.2.2",
-        "desc": "Фикс вылета CustomSkinLoader, авто-доустановка Forge 47.4.20, Discord-статус Jazzer Anarxi.",
-        "hot": true
+        "desc": "Авто-доустановка Forge 47.4.20, Discord-статус Jazzer Anarxi.",
+        "hot": false
       },
       {
         "date": "31 дек 2026",
@@ -141,9 +148,9 @@
       }
     ],
     "launcher": {
-      "version": "5.2.2",
-      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.2.exe",
-      "sha256": "c902ab79ef6cf490e93fbd51986cf554a09dca933bee47e40394fdf95be03e2b"
+      "version": "5.2.3",
+      "url": "https://raw.githubusercontent.com/Akimazer/JLauncher/main/dist/JLauncher-5.2.3.exe",
+      "sha256": "e36bec890102c60155cd59167ff46dc24b3bd2b6dc7294fd4baeb61aa28323b2"
     },
     "mods": [
       {
@@ -792,5 +799,5 @@
       }
     ]
   },
-  "sig": "1c6eec82e23fcbb859eb0382331f1d3f1c281e13cd5d68519341b12ae593ab0d"
+  "sig": "0323f35a0f6c4055b0f5f8f59691ecafa0b85c0e1fb736d52ebcbc0e8cf0384d"
 }
