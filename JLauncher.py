@@ -187,7 +187,7 @@ from minecraft_launcher_lib import _helper, install as _mll_install
 #  КОНСТАНТЫ
 # =========================================================================
 LAUNCHER_NAME = "JLauncher"
-LAUNCHER_VERSION = "5.1.3"
+LAUNCHER_VERSION = "5.1.4"
 DISCORD_CLIENT_ID = "123456789012345678"          # ВСТАВЬ СВОЙ ID
 ADMIN_PASSWORD_SHA256 = "0a43363b039e6c841836d2ed352110099ecce3a1d9c7636c6e8091514cf8c2ea"  # JLauncher2026!
 UPDATE_KEY = b"JLauncher_Channel_Signing_Key_2026_CHANGE_ME"   # совпадает с publish.py
@@ -526,9 +526,7 @@ def fetch_channel(url, force=False):
             pass
     env, err = None, ""
     try:
-        # raw.githubusercontent кэшируется ~5 минут; уникальный query обходит кэш CDN
-        fresh = url + ("&" if "?" in url else "?") + f"_jl={int(time.time() * 1000)}"
-        r = http_session.get(fresh, timeout=(10, 40))
+        r = http_session.get(url, timeout=(10, 40))
         if r.status_code == 200:
             env = r.json()
         else:
